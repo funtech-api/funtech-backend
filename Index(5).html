@@ -1,0 +1,882 @@
+<!-- =========================
+ FUN TECH TECHNOLOGY 2026
+ FULL UPDATED VERSION
+ Chief Developer: Rizwan Butt
+ Developed By: RAB Software House
+========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FUN TECH TECHNOLOGY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--gaming-blue:#00d2ff;
+--dark-bg:#02050a;
+--card-bg:#0a0f18;
+--text-main:#e0e0e0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Rajdhani',sans-serif;
+background:#02050a;
+color:white;
+overflow:hidden;
+}
+
+/* GLOBAL */
+
+.screen{
+display:none;
+height:100vh;
+width:100%;
+position:absolute;
+overflow-y:auto;
+padding-bottom:50px;
+}
+
+.active{
+display:block;
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+h1,h2,h3,.logo-text{
+font-family:'Orbitron',sans-serif;
+}
+
+.btn-gaming{
+background:linear-gradient(90deg,#0077ff,#00d2ff);
+color:#000;
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-family:'Orbitron';
+font-weight:900;
+cursor:pointer;
+margin-top:10px;
+transition:.3s;
+box-shadow:0 0 15px #00d2ff;
+}
+
+.btn-gaming:hover{
+transform:scale(1.02);
+}
+
+/* INTRO SCREEN */
+
+#introScreen{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop') center/cover;
+}
+
+.glow{
+font-size:40px;
+color:white;
+text-shadow:
+0 0 10px #00d2ff,
+0 0 20px #00d2ff,
+0 0 40px #0077ff;
+}
+
+.intro-logo{
+width:140px;
+height:140px;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 0 25px #00d2ff;
+}
+
+/* REGISTER */
+
+#registerScreen{
+background:
+linear-gradient(135deg,#02050a,#07121f,#001a33);
+}
+
+.gaming-header{
+padding:40px 20px;
+text-align:center;
+border-bottom:2px solid #00d2ff;
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+}
+
+.form-container{
+padding:30px;
+}
+
+.input-group{
+display:flex;
+align-items:center;
+background:#0d141f;
+border:1px solid #1a2433;
+padding:14px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.input-group input{
+background:none;
+border:none;
+outline:none;
+color:white;
+width:100%;
+margin-left:10px;
+font-size:16px;
+}
+
+/* DASHBOARD */
+
+#dashboardScreen{
+background:
+linear-gradient(135deg,#02050a,#001a33,#02050a);
+}
+
+.nav-header{
+background:#050a12;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #1a2433;
+}
+
+.logo-text{
+color:#00d2ff;
+font-size:18px;
+font-weight:900;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+padding:20px;
+}
+
+.gaming-card{
+background:#0d141f;
+border:1px solid #1a2433;
+padding:20px;
+border-radius:15px;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+font-size:18px;
+}
+
+.gaming-card:hover{
+border-color:#00d2ff;
+transform:translateY(-4px);
+box-shadow:0 0 15px rgba(0,210,255,.3);
+}
+
+.online-dot{
+width:10px;
+height:10px;
+background:lime;
+border-radius:50%;
+box-shadow:0 0 10px lime;
+}
+
+.owner-watermark{
+position:fixed;
+bottom:5px;
+width:100%;
+text-align:center;
+font-size:10px;
+color:#666;
+letter-spacing:2px;
+}
+
+/* ADMIN POPUP */
+
+#adminPopup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-box{
+background:#0d141f;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:350px;
+border:1px solid #00d2ff;
+box-shadow:0 0 20px rgba(0,210,255,.4);
+}
+
+.popup-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#00d2ff;
+}
+
+.popup-box input{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:10px;
+background:#111927;
+color:white;
+margin-bottom:15px;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+border:1px solid #1a2433;
+padding:10px;
+text-align:center;
+font-size:13px;
+}
+
+th{
+background:rgba(0,210,255,.1);
+color:#00d2ff;
+}
+
+.connect-btn{
+padding:6px 10px;
+background:#00d2ff;
+color:black;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+display:inline-block;
+}
+
+.user-id{
+color:#00d2ff;
+font-size:12px;
+margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="owner-watermark">
+DEVELOPED BY RAB SOFTWARE HOUSE © 2026
+</div>
+
+<!-- INTRO -->
+
+<div class="screen active" id="introScreen">
+
+<h1 class="glow">FUN TECH TECHNOLOGY</h1>
+
+<img src="logo.png" class="intro-logo">
+
+<p style="color:#ccc;margin-bottom:20px;">
+Advanced Cyber Training System
+</p>
+
+<button class="btn-gaming"
+style="width:220px;"
+onclick="openScreen('registerScreen')">
+
+REGISTER NOW
+
+</button>
+
+</div>
+
+<!-- REGISTER -->
+
+<div class="screen" id="registerScreen">
+
+<div class="gaming-header">
+
+<h1>FUN TECH TECHNOLOGY</h1>
+
+<p>AUTHORIZATION REQUIRED</p>
+
+</div>
+
+<div class="form-container">
+
+<div class="input-group">
+<span>👤</span>
+<input type="text" id="regName" placeholder="Agent Name">
+</div>
+
+<div class="input-group">
+<span>📱</span>
+<input type="number" id="regPhone" placeholder="Phone Number">
+</div>
+
+<div class="input-group">
+<span>🔒</span>
+<input type="password" id="regPass" placeholder="Password">
+</div>
+
+<div class="input-group" style="justify-content:space-between;">
+
+<input type="text"
+id="regCaptcha"
+placeholder="Enter Code"
+style="width:40%;">
+
+<span id="captchaVal"
+style="
+font-size:20px;
+color:#00d2ff;
+font-family:'Orbitron';
+">
+
+----
+
+</span>
+
+</div>
+
+<button class="btn-gaming" onclick="registerUser()">
+CREATE ACCOUNT
+</button>
+
+<button class="btn-gaming"
+style="background:#1a2433;color:white;"
+onclick="loginUser()">
+
+LOGIN ACCOUNT
+
+</button>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="screen" id="dashboardScreen">
+
+<div class="nav-header">
+
+<div class="logo-text">
+FUN TECH TECHNOLOGY
+</div>
+
+<div class="online-dot"></div>
+
+</div>
+
+<div style="padding:20px;">
+
+<div style="
+background:#0d141f;
+padding:15px;
+border-radius:12px;
+border-left:4px solid #00d2ff;
+margin-bottom:20px;">
+
+<span style="font-size:12px;color:#888;">
+ACTIVE AGENT
+</span>
+
+<h3 id="dispName">Agent</h3>
+
+<div class="user-id" id="dispUserId"></div>
+
+</div>
+
+<div class="menu-grid">
+
+<div class="gaming-card">
+🎯<br><br>Quiz Room
+</div>
+
+<div class="gaming-card">
+🤖<br><br>AI Support
+</div>
+
+<div class="gaming-card">
+👤<br><br>Profile
+</div>
+
+<div class="gaming-card">
+🕒<br><br>History
+</div>
+
+<div class="gaming-card" onclick="showAdminPopup()">
+🛠️<br><br>Admin
+</div>
+
+<div class="gaming-card" onclick="logout()">
+🔌<br><br>Logout
+</div>
+
+</div>
+
+<div id="adminData"></div>
+
+</div>
+
+</div>
+
+<!-- ADMIN POPUP -->
+
+<div id="adminPopup">
+
+<div class="popup-box">
+
+<h2>ADMIN ACCESS</h2>
+
+<input type="password"
+id="adminKey"
+placeholder="Enter Admin Passkey">
+
+<button class="btn-gaming"
+onclick="verifyAdmin()">
+
+UNLOCK PANEL
+
+</button>
+
+<button class="btn-gaming"
+style="background:#222;color:white;"
+onclick="closeAdminPopup()">
+
+CLOSE
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* DATABASE */
+
+let currentCaptcha = "";
+
+let users =
+JSON.parse(localStorage.getItem("funtechUsers")) || [];
+
+let currentUser = null;
+
+/* AUTO LOGIN */
+
+const savedUser =
+JSON.parse(localStorage.getItem("currentFunTechUser"));
+
+if(savedUser){
+
+currentUser = savedUser;
+
+window.onload = () => {
+
+document.getElementById("dispName").innerText =
+savedUser.name;
+
+document.getElementById("dispUserId").innerText =
+"USER ID : " + savedUser.id;
+
+openScreen("dashboardScreen");
+
+};
+
+}
+
+/* CAPTCHA */
+
+function refreshCaptcha(){
+
+currentCaptcha =
+Math.floor(1000 + Math.random() * 9000).toString();
+
+document.getElementById("captchaVal").innerText =
+currentCaptcha.split('').join(' ');
+
+}
+
+refreshCaptcha();
+
+/* SCREEN */
+
+function openScreen(id){
+
+document.querySelectorAll(".screen").forEach(s=>{
+
+s.classList.remove("active");
+
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+/* REGISTER */
+
+function registerUser(){
+
+const name =
+document.getElementById("regName").value.trim();
+
+const phone =
+document.getElementById("regPhone").value.trim();
+
+const pass =
+document.getElementById("regPass").value.trim();
+
+const captcha =
+document.getElementById("regCaptcha").value.trim();
+
+/* VALIDATION */
+
+if(!name || !phone || !pass){
+
+alert("Fill all fields");
+return;
+
+}
+
+if(captcha !== currentCaptcha){
+
+alert("Wrong Security Code");
+
+refreshCaptcha();
+
+return;
+
+}
+
+/* DUPLICATE CHECK */
+
+const already =
+users.find(u => u.phone === phone);
+
+if(already){
+
+alert("Phone Number Already Registered");
+return;
+
+}
+
+/* CREATE USER */
+
+const user = {
+
+id: "FTT" + Date.now(),
+
+name:name,
+
+phone:phone,
+
+pass:btoa(pass),
+
+sessions:1,
+
+online:true,
+
+history:[],
+
+registeredAt:new Date().toLocaleString()
+
+};
+
+users.push(user);
+
+/* SAVE USERS */
+
+localStorage.setItem(
+"funtechUsers",
+JSON.stringify(users)
+);
+
+/* SAVE SESSION */
+
+localStorage.setItem(
+"currentFunTechUser",
+JSON.stringify(user)
+);
+
+currentUser = user;
+
+/* DISPLAY */
+
+document.getElementById("dispName").innerText =
+name;
+
+document.getElementById("dispUserId").innerText =
+"USER ID : " + user.id;
+
+/* OPEN DASHBOARD */
+
+openScreen("dashboardScreen");
+
+}
+
+/* LOGIN */
+
+function loginUser(){
+
+const phone =
+document.getElementById("regPhone").value.trim();
+
+const pass =
+document.getElementById("regPass").value.trim();
+
+const found =
+users.find(u =>
+
+u.phone === phone &&
+u.pass === btoa(pass)
+
+);
+
+if(!found){
+
+alert("Invalid Login");
+return;
+
+}
+
+/* UPDATE USER */
+
+found.online = true;
+
+found.sessions += 1;
+
+/* SAVE */
+
+localStorage.setItem(
+"funtechUsers",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"currentFunTechUser",
+JSON.stringify(found)
+);
+
+currentUser = found;
+
+/* DISPLAY */
+
+document.getElementById("dispName").innerText =
+found.name;
+
+document.getElementById("dispUserId").innerText =
+"USER ID : " + found.id;
+
+/* OPEN DASHBOARD */
+
+openScreen("dashboardScreen");
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+if(currentUser){
+
+const index =
+users.findIndex(u => u.id === currentUser.id);
+
+if(index !== -1){
+
+users[index].online = false;
+
+}
+
+}
+
+/* SAVE */
+
+localStorage.setItem(
+"funtechUsers",
+JSON.stringify(users)
+);
+
+/* REMOVE SESSION */
+
+localStorage.removeItem(
+"currentFunTechUser"
+);
+
+/* RELOAD */
+
+location.reload();
+
+}
+
+/* ADMIN POPUP */
+
+function showAdminPopup(){
+
+document.getElementById("adminPopup").style.display =
+"flex";
+
+}
+
+function closeAdminPopup(){
+
+document.getElementById("adminPopup").style.display =
+"none";
+
+}
+
+/* ADMIN VERIFY */
+
+function verifyAdmin(){
+
+const pass =
+document.getElementById("adminKey").value;
+
+if(pass === "rizwan123"){
+
+closeAdminPopup();
+
+loadAdminPanel();
+
+}
+else{
+
+alert("Wrong Admin Passkey");
+
+}
+
+}
+
+/* LOAD ADMIN */
+
+function loadAdminPanel(){
+
+let html = `
+
+<div style="
+background:#0d141f;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+border:1px solid #00d2ff;
+overflow:auto;
+">
+
+<h2 style="
+margin-bottom:15px;
+color:#00d2ff;">
+
+REGISTERED USERS
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Phone</th>
+
+<th>User ID</th>
+
+<th>Status</th>
+
+<th>Sessions</th>
+
+<th>Connect</th>
+
+</tr>
+
+`;
+
+users.forEach(u=>{
+
+html += `
+
+<tr>
+
+<td>${u.name}</td>
+
+<td>${u.phone}</td>
+
+<td>${u.id}</td>
+
+<td>
+
+${u.online
+? '🟢 Online'
+: '🔴 Offline'}
+
+</td>
+
+<td>${u.sessions}</td>
+
+<td>
+
+<a href="https://wa.me/${u.phone}"
+target="_blank"
+class="connect-btn">
+
+CONNECT
+
+</a>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+html += `
+</table>
+</div>
+`;
+
+document.getElementById("adminData").innerHTML =
+html;
+
+}
+
+</script>
+
+</body>
+</html>
